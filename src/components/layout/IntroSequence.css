@@ -1,0 +1,33 @@
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #000;
+  /* Opacity is controlled by JavaScript */
+}
+
+.intro-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.skip-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1001;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.1);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.3s;
+  font-family: 'Outfit', sans-serif;
+}
+
+.skip-btn:hover {
+  color: rgba(255, 255, 255, 0.3);
+}

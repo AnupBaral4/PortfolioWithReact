@@ -1,0 +1,113 @@
+.blog-form {
+  background: rgba(11, 11, 21, 0.6);
+  border: 1px solid rgba(201, 168, 76, 0.1);
+  padding: 40px;
+  max-width: 1000px;
+}
+
+.markdown-editor {
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--gold);
+}
+
+.checkbox-label span {
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* Preview Mode */
+.blog-preview {
+  background: rgba(11, 11, 21, 0.6);
+  border: 1px solid rgba(201, 168, 76, 0.1);
+  padding: 60px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.preview-header {
+  margin-bottom: 48px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.preview-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 300;
+  color: var(--gold);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.preview-excerpt {
+  font-size: 18px;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+.preview-content {
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.preview-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--gold);
+  margin: 32px 0 16px;
+}
+
+.preview-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--text);
+  margin: 28px 0 14px;
+}
+
+.preview-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text);
+  margin: 24px 0 12px;
+}
+
+.preview-content strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.preview-content em {
+  color: var(--warm);
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .blog-form,
+  .blog-preview {
+    padding: 24px;
+  }
+
+  .preview-title {
+    font-size: 32px;
+  }
+}

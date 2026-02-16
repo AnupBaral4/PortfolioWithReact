@@ -1,0 +1,119 @@
+/* ═══ JUPITER ═══ */
+.jupiter {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.jupiter.show {
+  opacity: 1;
+}
+
+.jupiter-body {
+  width: clamp(120px, 12vw, 180px);
+  height: clamp(120px, 12vw, 180px);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse 110% 100% at 38% 45%,
+    #C4975A 0%,
+    #A07840 18%,
+    #8B6530 32%,
+    #6B4E28 48%,
+    #4A3520 68%,
+    #2A1D12 100%
+  );
+  box-shadow: inset -28px -8px 50px rgba(0, 0, 0, 0.5),
+    inset 16px 8px 35px rgba(220, 180, 100, 0.12),
+    0 0 60px rgba(201, 168, 76, 0.04),
+    0 0 160px rgba(201, 168, 76, 0.02);
+}
+
+.jupiter-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0%,
+    transparent 7%,
+    rgba(180, 140, 80, 0.07) 7.5%,
+    rgba(180, 140, 80, 0.1) 9%,
+    rgba(120, 80, 40, 0.06) 10%,
+    transparent 11%,
+    transparent 17%,
+    rgba(160, 120, 60, 0.05) 17.5%,
+    rgba(200, 160, 90, 0.08) 19%,
+    transparent 20%,
+    transparent 28%,
+    rgba(170, 130, 70, 0.08) 29%,
+    rgba(190, 150, 80, 0.06) 31%,
+    transparent 32%,
+    transparent 40%,
+    rgba(210, 170, 100, 0.06) 41%,
+    rgba(180, 140, 70, 0.08) 43%,
+    transparent 44%,
+    transparent 53%,
+    rgba(160, 110, 50, 0.07) 54%,
+    rgba(200, 160, 80, 0.05) 56%,
+    transparent 57%,
+    transparent 66%,
+    rgba(190, 150, 80, 0.06) 67%,
+    rgba(170, 130, 60, 0.04) 69%,
+    transparent 70%,
+    transparent 80%,
+    rgba(150, 110, 50, 0.05) 81%,
+    rgba(180, 140, 70, 0.04) 83%,
+    transparent 84%,
+    transparent 100%
+  );
+}
+
+.jupiter-body::after {
+  content: '';
+  position: absolute;
+  width: 20%;
+  height: 10%;
+  top: 56%;
+  left: 30%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(180, 100, 60, 0.2),
+    rgba(160, 80, 40, 0.08),
+    transparent 70%
+  );
+}
+
+.jupiter-moon {
+  width: 4px;
+  height: 4px;
+  left: 50%;
+  top: 50%;
+  transform: translate(
+    calc(-50% + clamp(70px, 7vw, 100px)),
+    calc(-50% - clamp(40px, 4vw, 60px))
+  );
+  background: radial-gradient(
+    circle,
+    rgba(230, 220, 200, 0.7),
+    rgba(200, 190, 170, 0.2),
+    transparent 70%
+  );
+  box-shadow: 0 0 10px rgba(230, 220, 200, 0.25);
+}
+
+@media (max-width: 960px) {
+  .jupiter-body {
+    opacity: 0.5;
+  }
+  
+  .jupiter-moon {
+    display: none;
+  }
+}
