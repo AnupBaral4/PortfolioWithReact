@@ -98,7 +98,7 @@ button {
 }
 
 /* ═══ NAVIGATION ═══ */
-nav {
+#nav {
   position: fixed;
   top: 44px;
   left: 0;
@@ -111,7 +111,7 @@ nav {
   transition: background 0.5s;
 }
 
-nav.solid {
+#nav.solid {
   background: rgba(6, 6, 12, 0.75);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -734,7 +734,7 @@ footer {
     padding: 100px 28px;
   }
 
-  nav {
+  #nav {
     padding: 16px 28px;
   }
 }

@@ -10,11 +10,6 @@ body:has(.admin-layout) {
   position: relative;
   z-index: 10;
 }
-.admin-layout {
-  display: flex;
-  min-height: 100vh;
-  background: var(--bg);
-}
 
 /* ═══ SIDEBAR ═══ */
 .admin-sidebar {

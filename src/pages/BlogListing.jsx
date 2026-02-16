@@ -2,7 +2,9 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Navigation from '../components/layout/Navigation'
 import Footer from '../components/layout/Footer'
+import FadeIn from '../components/ui/FadeIn'
 import { db } from '../utils/supabase'
+import '../styles/Blog.css'
 
 const BlogListing = () => {
   const [posts, setPosts] = useState([])
@@ -32,74 +34,65 @@ const BlogListing = () => {
     })
   }
 
+  const getReadTime = (content) => {
+    if (!content) return '1 min read'
+    const words = content.split(/\s+/).length
+    const mins = Math.max(1, Math.ceil(words / 200))
+    return `${mins} min read`
+  }
+
   return (
     <>
       <Navigation />
-      <div style={{ 
-        minHeight: '100vh', 
-        padding: '160px 48px 100px',
-        maxWidth: '900px',
-        margin: '0 auto'
-      }}>
-        <h1 style={{ 
-          fontFamily: 'Playfair Display', 
-          fontSize: 'clamp(42px, 6vw, 64px)',
-          fontWeight: 300,
-          color: 'var(--gold)',
-          marginBottom: '16px'
-        }}>
-          Journal
-        </h1>
-        <p style={{ 
-          fontSize: '18px', 
-          color: 'var(--text-mid)',
-          marginBottom: '64px'
-        }}>
-          Thoughts, reflections, and learnings
-        </p>
+      <div className="blog-page">
+        <FadeIn>
+          <div className="blog-header">
+            <div className="blog-header-tag">Journal</div>
+            <h1>Thoughts & <i>reflections.</i></h1>
+            <p className="blog-header-desc">
+              Ideas, learnings, and perspectives on design, development, and the craft of building.
+            </p>
+            <div className="blog-header-line" />
+          </div>
+        </FadeIn>
 
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '60px', color: 'var(--text-mid)' }}>
-            Loading posts...
-          </div>
+          <div className="blog-loading">Loading posts...</div>
         ) : posts.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '60px', color: 'var(--text-mid)' }}>
-            No posts yet. Check back soon!
+          <div className="blog-empty">
+            No posts yet. Check back soon.
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
-            {posts.map(post => (
-              <Link 
-                key={post.id}
-                to={`/blog/${post.slug}`}
-                style={{
-                  padding: '32px',
-                  background: 'rgba(11, 11, 21, 0.6)',
-                  border: '1px solid rgba(201, 168, 76, 0.1)',
-                  textDecoration: 'none',
-                  transition: 'all 0.3s'
-                }}
-                onMouseOver={(e) => e.currentTarget.style.borderColor = 'rgba(201, 168, 76, 0.3)'}
-                onMouseOut={(e) => e.currentTarget.style.borderColor = 'rgba(201, 168, 76, 0.1)'}
-              >
-                <div style={{ fontSize: '13px', color: 'var(--text-faint)', marginBottom: '12px' }}>
-                  {formatDate(post.created_at)}
-                </div>
-                <h2 style={{
-                  fontFamily: 'Playfair Display',
-                  fontSize: '32px',
-                  fontWeight: 300,
-                  color: 'var(--text)',
-                  marginBottom: '12px'
-                }}>
-                  {post.title}
-                </h2>
-                {post.excerpt && (
-                  <p style={{ color: 'var(--text-mid)', lineHeight: 1.7 }}>
-                    {post.excerpt}
-                  </p>
-                )}
-              </Link>
+          <div className="blog-grid">
+            {posts.map((post, index) => (
+              <FadeIn key={post.id} delay={index * 80}>
+                <Link
+                  to={`/blog/${post.slug}`}
+                  className={`blog-card ${index === 0 ? 'blog-card-featured' : ''}`}
+                >
+                  <div className="blog-card-meta">
+                    {index === 0 && (
+                      <span className="blog-featured-badge">Latest</span>
+                    )}
+                    <span className="blog-card-date">{formatDate(post.created_at)}</span>
+                    <span className="blog-card-read-time">{getReadTime(post.content)}</span>
+                    {index > 0 && (
+                      <span className="blog-card-number">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                    )}
+                  </div>
+                  <div className="blog-card-content">
+                    <h2 className="blog-card-title">{post.title}</h2>
+                    {post.excerpt && (
+                      <p className="blog-card-excerpt">{post.excerpt}</p>
+                    )}
+                    <div className="blog-card-arrow">
+                      Read more <span>→</span>
+                    </div>
+                  </div>
+                </Link>
+              </FadeIn>
             ))}
           </div>
         )}
