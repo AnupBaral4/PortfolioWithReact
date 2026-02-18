@@ -1,6 +1,24 @@
+import { useState, useEffect } from 'react'
 import FadeIn from '../ui/FadeIn'
 
 const Hero = () => {
+  const [nepalTime, setNepalTime] = useState('')
+
+  useEffect(() => {
+    const updateTime = () => {
+      const time = new Date().toLocaleTimeString('en-US', {
+        timeZone: 'Asia/Kathmandu',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      })
+      setNepalTime(time)
+    }
+    updateTime()
+    const interval = setInterval(updateTime, 60000)
+    return () => clearInterval(interval)
+  }, [])
+
   return (
     <section className="hero">
       <FadeIn>
@@ -23,6 +41,17 @@ const Hero = () => {
           <a href="#contact" className="hb hb-l">Get In Touch</a>
         </div>
       </FadeIn>
+      <div className="h-status">
+        <div className="h-avail">
+          <span className="h-avail-dot" />
+          Open to collaborate
+        </div>
+        {nepalTime && (
+          <div className="h-time">
+            Jhapa, Nepal — {nepalTime}
+          </div>
+        )}
+      </div>
     </section>
   )
 }

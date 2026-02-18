@@ -227,6 +227,144 @@ button {
   color: var(--gold);
 }
 
+/* ═══ HERO STATUS BAR ═══ */
+.h-status {
+  position: absolute;
+  bottom: 40px;
+  left: 48px;
+  right: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0;
+  animation: statusFadeIn 0.8s ease 1.5s forwards;
+}
+
+@keyframes statusFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.h-avail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.h-avail-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+  animation: pulseDot 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(201, 168, 76, 0);
+  }
+}
+
+.h-time {
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  color: var(--text-faint);
+}
+
+/* ═══ VERSE / PHILOSOPHY SECTION ═══ */
+.verse {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.verse-inner {
+  max-width: 560px;
+}
+
+.verse .st {
+  margin-bottom: 40px;
+}
+
+.verse-sanskrit {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: clamp(28px, 4.5vw, 44px);
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: 3px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.fade.in .verse-sanskrit {
+  animation: verseBreathe 4s ease-in-out 1.2s infinite;
+}
+
+@keyframes verseBreathe {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(201, 168, 76, 0.05);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(201, 168, 76, 0.18), 0 0 60px rgba(201, 168, 76, 0.05);
+  }
+}
+
+.verse-roman {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text-faint);
+  letter-spacing: 3px;
+  margin-bottom: 36px;
+}
+
+.verse-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.25;
+  margin: 0 auto 36px;
+}
+
+.verse-meaning {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--warm);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.verse-source {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--text-faint);
+  letter-spacing: 2px;
+}
+
 /* ═══ SECTIONS ═══ */
 .sec {
   padding: 140px 48px;
@@ -692,7 +830,63 @@ footer {
   letter-spacing: 1px;
 }
 
-/* ═══ RESPONSIVE ═══ */
+/* ═══ MOBILE NAVIGATION ═══ */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background: var(--text-mid);
+  margin: 4px 0;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.nav-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(4px, 4px);
+  background: var(--gold);
+}
+
+.nav-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(4px, -4px);
+  background: var(--gold);
+}
+
+#nav.menu-open {
+  z-index: 201;
+}
+
+.nav-mobile {
+  display: none;
+}
+
+/* ═══ MANDALA ═══ */
+.mandala-wrap {
+  margin-bottom: 40px;
+}
+
+.mandala-canvas {
+  display: block;
+  margin: 0 auto;
+  width: 280px;
+  height: 280px;
+  touch-action: pan-y;
+}
+
+/* ═══ RESPONSIVE — 960px (Tablets) ═══ */
 @media (max-width: 960px) {
   body {
     font-size: 14px;
@@ -707,6 +901,14 @@ footer {
   .cl,
   .prod {
     grid-template-columns: 1fr;
+  }
+
+  .ab {
+    gap: 60px;
+  }
+
+  .cl {
+    gap: 48px;
   }
 
   .prod:nth-child(even) {
@@ -736,5 +938,208 @@ footer {
 
   #nav {
     padding: 16px 28px;
+  }
+
+  .h-status {
+    left: 28px;
+    right: 28px;
+    bottom: 24px;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .verse {
+    min-height: auto;
+    padding: 80px 28px;
+  }
+
+  .mantra span {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .pq p {
+    font-size: 18px;
+  }
+
+  footer {
+    padding: 60px 28px;
+  }
+
+  .jt {
+    font-size: 18px;
+  }
+
+  .fm {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+}
+
+/* ═══ RESPONSIVE — 768px (Hamburger Menu) ═══ */
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-items {
+    display: none;
+  }
+
+  .nav-mobile {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(6, 6, 12, 0.97);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+  }
+
+  .nav-mobile.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-mobile a {
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    transition: color 0.3s;
+  }
+
+  .nav-mobile a:hover,
+  .nav-mobile a:active {
+    color: var(--gold);
+  }
+
+  .mandala-canvas {
+    width: 220px;
+    height: 220px;
+  }
+
+  .hero {
+    padding: 130px 24px 80px;
+  }
+
+  .h-tag {
+    letter-spacing: 4px;
+    font-size: 10px;
+  }
+}
+
+/* ═══ RESPONSIVE — 480px (Small Phones) ═══ */
+@media (max-width: 480px) {
+  .hero {
+    padding: 120px 20px 70px;
+  }
+
+  .h-name {
+    font-size: clamp(40px, 12vw, 56px);
+  }
+
+  .h-desc {
+    font-size: 16px;
+    margin-bottom: 36px;
+  }
+
+  .h-tag {
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+  }
+
+  .hb {
+    padding: 12px 28px;
+    font-size: 10px;
+  }
+
+  .h-status {
+    left: 20px;
+    right: 20px;
+    bottom: 16px;
+  }
+
+  .sec {
+    padding: 64px 20px;
+  }
+
+  .verse {
+    padding: 60px 20px;
+  }
+
+  .verse .st {
+    margin-bottom: 28px;
+  }
+
+  .mandala-wrap {
+    margin-bottom: 28px;
+  }
+
+  .mandala-canvas {
+    width: 200px;
+    height: 200px;
+  }
+
+  .ab {
+    gap: 40px;
+  }
+
+  .cl {
+    gap: 32px;
+  }
+
+  .pc {
+    padding: 28px 20px;
+  }
+
+  .p-ti {
+    font-size: 24px;
+  }
+
+  .p-de {
+    font-size: 14px;
+  }
+
+  .pv {
+    min-height: 200px;
+  }
+
+  footer {
+    padding: 40px 20px;
+  }
+
+  .mantra {
+    padding: 10px 16px;
+  }
+
+  .mantra span {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  #nav {
+    padding: 12px 20px;
+    top: 36px;
+  }
+
+  .ct h3 {
+    font-size: 22px;
+  }
+
+  .ff input,
+  .ff textarea {
+    font-size: 16px;
   }
 }

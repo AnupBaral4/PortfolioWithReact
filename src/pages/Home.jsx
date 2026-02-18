@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import Navigation from '../components/layout/Navigation'
 import Footer from '../components/layout/Footer'
 import Hero from '../components/sections/Hero'
+import Verse from '../components/sections/Verse'
 import About from '../components/sections/About'
 import Products from '../components/sections/Products'
 import Journal from '../components/sections/Journal'
@@ -25,6 +26,7 @@ const Home = () => {
     <>
       <Navigation />
       <Hero />
+      <Verse />
       <About />
       <Products />
       <Journal />

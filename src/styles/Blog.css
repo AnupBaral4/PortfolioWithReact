@@ -606,3 +606,43 @@
     gap: 8px;
   }
 }
+
+@media (max-width: 480px) {
+  .blog-page {
+    padding: 120px 20px 60px;
+  }
+
+  .blog-header {
+    margin-bottom: 48px;
+  }
+
+  .blog-card {
+    padding: 32px 0;
+    gap: 8px;
+  }
+
+  .blog-card-featured {
+    padding: 24px 20px;
+  }
+
+  .blog-card-featured:hover {
+    padding-left: 20px;
+  }
+
+  .post-page {
+    padding: 100px 20px 60px;
+  }
+
+  .post-content blockquote,
+  .post-content .bq {
+    padding-left: 20px;
+    font-size: 17px;
+  }
+
+  .post-content pre {
+    padding: 16px;
+    margin-left: -20px;
+    margin-right: -20px;
+    border-radius: 0;
+  }
+}
